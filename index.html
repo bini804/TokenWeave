@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokenWeave</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="--a:#713bb2;--t:#f1e9ff;--glow:#d2afff">
+  <header>
+    <nav><b><i>Aa</i>TokenWeave</b><span>NATURAL LANGUAGE PROCESSING</span></nav>
+    <h1>Build a subword tokenizer</h1>
+    <p>Learn repeated character pairs, replay the merges and test new text without losing a character.</p>
+  </header>
+  <main>
+    <aside><h2>Learn merge rules</h2>
+<label>Training corpus<textarea rows="8" id="corpus" maxlength="12000" spellcheck="false"></textarea></label>
+<div class="pair"><label>Merge limit<input id="limit" type="number" min="1" max="80" value="24"></label><label>Min frequency<input id="frequency" type="number" min="2" max="1000" value="2"></label></div>
+<label>Test phrase<textarea rows="3" maxlength="1000" id="phrase" spellcheck="false"></textarea></label>
+<button id="go" class="primary">Learn &amp; tokenize →</button>
+
+      <div class="row"><button id="reset">Load example</button><button id="save">Export JSON ↓</button></div>
+      <div id="notice" role="alert"></div>
+    </aside>
+    <section aria-label="Analysis">
+      <div id="metrics" class="metrics" aria-live="polite"></div>
+      
+<div class="row"><h2>Encoded phrase</h2><span id="check" class="badge"></span></div>
+<div id="pieces"></div>
+<small>Choose a token to inspect its position. Dots mark spaces.</small>
+<article id="detail"></article>
+<div class="row"><h2>Replay training</h2><small id="counter"></small></div>
+<label>Applied merges<input id="step" type="range" min="0" max="0" value="0"></label>
+<div id="curve"></div>
+<div class="row"><small>Corpus token count by merge</small><button id="next">Next merge</button></div>
+<details open><summary>Learned pairs</summary><div id="rules" class="scroll"></div></details>
+
+    </section>
+  </main>
+  <footer class="row"><span>ASTRA LABS　 /　 TokenWeave</span><span>Runs locally · No account needed</span></footer>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
