@@ -1,5 +1,7 @@
 # TokenWeave
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 Train a small subword tokenizer and replay each merge to see how repeated patterns shape a vocabulary.
 
 ![TokenWeave showing 36 characters encoded as 19 colored tokens, an exact round trip and a graph of the 24 training merges](./preview.png)
@@ -26,3 +28,34 @@ This teaching model has no fixed byte vocabulary or external model compatibility
 ## Test and extend
 
 Run `node --test test.cjs` from this folder with Node.js 20 or newer. No package installation is needed. See [engine.js](./engine.js) for the trainer and encoder, [app.js](./app.js) for replay and [style.css](./style.css) for layout.
+
+## Local walkthrough
+
+![Animated walkthrough of TokenWeave showing token replay with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/TokenWeave.git
+cd TokenWeave
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Text corpus"] --> B["Pair merges"]
+    B --> C["Token replay"]
+```
+
